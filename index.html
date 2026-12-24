@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nithish Kumar K | AI agents, voice, machine learning and Flutter</title>
+<meta name="description" content="Portfolio of Nithish Kumar K, Integrated M.Tech Software Engineering student at VIT Vellore. AI agents, voice assistants, machine learning systems and Flutter apps.">
+<meta property="og:title" content="Nithish Kumar K, portfolio">
+<meta property="og:description" content="Five projects with measured results and small demos you can try on the page.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F1428">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FF8B3D'/%3E%3Cpath d='M9 24V8l14 16V8' fill='none' stroke='%231A0E04' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#0F1428}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.pf{--bg:#0F1428;--panel:#161D3A;--well:#0B0F20;--ink:#EDEFFA;--muted:#A9B1D3;--line:#2D3660;--accent:#FF8B3D;--on:#1A0E04;color-scheme:dark;container-type:inline-size;background:var(--bg);color:var(--ink);font-family:'Archivo','Noto Sans Tamil','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.pf[data-theme="light"]{--bg:#DCE3F3;--panel:#EAEEF9;--well:#CDD6EC;--ink:#12183A;--muted:#434B73;--line:#AEB9D9;--accent:#A33800;--on:#FFFFFF;color-scheme:light}
+.pf *{box-sizing:border-box}
+.pf h1,.pf h2,.pf h3,.pf p,.pf ul,.pf ol,.pf dl,.pf dd{margin:0;padding:0}
+.pf ul,.pf ol{list-style:none}
+.pf a{color:inherit}
+.pf button{font:inherit;color:inherit;cursor:pointer}
+.pf :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pf section,.pf footer{scroll-margin-top:84px}
+.wrap{max-width:1248px;margin:0 auto;padding:0 clamp(20px,3.6cqi,48px)}
+.nb{white-space:nowrap}
+.pf .res .nb{display:inline;white-space:nowrap}
+.muted{color:var(--muted)}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 28px;min-height:68px}
+.brand{font-weight:650;font-stretch:112%;text-decoration:none;margin-right:auto;white-space:nowrap}
+.links{display:flex;gap:4px}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--muted);border-radius:6px}
+.links a:hover,.links a[aria-current="true"]{color:var(--ink)}
+.links a[aria-current="true"]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:6px;background:transparent;font-weight:600 !important;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--on) !important}
+.btn.go:hover{background:var(--ink);border-color:var(--ink);color:var(--bg) !important}
+.btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
+.btn svg{width:11px;height:11px;flex:none}
+.btn.sm{min-height:44px;padding:0 15px;font-size:15px}
+.menu{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:32px 56px;align-items:center;padding:clamp(36px,5cqi,68px) 0 clamp(32px,4cqi,52px)}
+.hero h1{font-size:clamp(54px,7.7cqi,102px);line-height:.94;font-weight:720;font-stretch:112%;letter-spacing:-.035em}
+.hero .sum{margin-top:26px;font-size:clamp(20px,1.9cqi,25px);line-height:1.38;max-width:23em;text-wrap:pretty}
+.hero .who{margin-top:14px;max-width:32em}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.hero .row{margin-top:30px}
+.stage{min-width:0}
+.stage canvas{display:block;width:100%;height:clamp(250px,32cqi,430px)}
+.stage .cap{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;min-height:48px;font-size:16px;line-height:1.35}
+.idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.idx a{position:relative;display:flex;flex-direction:column;gap:4px;padding:20px 16px 22px;text-decoration:none;border-left:1px solid var(--line)}
+.idx a:first-child{border-left:0;padding-left:0}
+.idx a::after{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.idx a[data-on="1"]::after{transform:scaleX(1)}
+.idx b{font-size:clamp(30px,3.2cqi,42px);line-height:1.05;font-weight:700;font-stretch:106%;letter-spacing:-.03em;transition:color .2s}
+.idx a[data-on="1"] b,.idx a:hover b{color:var(--accent)}
+.idx span{font-size:15px;line-height:1.35;color:var(--muted)}
+.pf h2{font-size:clamp(34px,4.3cqi,56px);line-height:1.04;font-weight:680;font-stretch:110%;letter-spacing:-.03em;text-wrap:balance}
+.sec{padding-top:clamp(76px,9.5cqi,128px)}
+.lead{margin-top:14px !important;font-size:19px;color:var(--muted);max-width:36em}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:32px 60px;padding:clamp(40px,5cqi,68px) 0;border-bottom:1px solid var(--line)}
+.info{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
+.pf h3{font-size:27px;line-height:1.18;font-weight:660;font-stretch:106%;letter-spacing:-.015em;text-wrap:balance}
+.tag{margin-top:6px !important;color:var(--muted)}
+.res strong{display:block;font-size:clamp(100px,11.6cqi,150px);line-height:.9;font-weight:740;font-stretch:104%;letter-spacing:-.055em;color:var(--accent);white-space:nowrap}
+.res span{display:block;margin-top:12px;font-size:21px;line-height:1.32;max-width:19em;text-wrap:balance}
+.also{font-weight:600}
+.with{font-size:15px;color:var(--muted)}
+.demo{display:flex;flex-direction:column;gap:18px;min-width:0;padding:clamp(18px,2.2cqi,28px);border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.demo h4{margin:0;font-size:19px;line-height:1.3;font-weight:640}
+.demo .hint{margin-top:3px;font-size:15px;color:var(--muted)}
+.demo .note{margin-top:auto;font-size:14px;color:var(--muted)}
+.well{background:var(--well);border:1px solid var(--line);border-radius:8px}
+.code{padding:16px 18px;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.55;min-height:80px;overflow-wrap:anywhere}
+.say{min-height:1.5em;font-weight:600}
+.orders{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.orders th{text-align:left;font-weight:500;color:var(--muted);padding:6px 0}
+.orders td{padding:9px 0;border-top:1px solid var(--line);transition:color .3s}
+.orders tr[data-s="hot"] td{color:var(--accent);font-weight:600}
+.orders tr[data-s="gone"] td{color:var(--muted);text-decoration:line-through}
+.orders tr[data-s="off"] td{color:var(--muted)}
+.log{font-size:15px;min-height:5.2em}
+.log li{display:flex;gap:10px;padding:3px 0;color:var(--muted)}
+.log li:first-child{color:var(--ink)}
+.lane{display:grid;gap:8px;padding:18px}
+.lane .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lane .t{font-size:30px;line-height:1;font-weight:680;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.track{position:relative;height:74px;overflow:hidden}
+.track i{position:absolute;left:0;top:50%;height:2px;width:0;background:var(--muted)}
+.track svg{position:absolute;top:0;height:74px;width:80%;opacity:0;color:var(--muted)}
+.lane[data-s="on"] svg{opacity:1}
+.lane.now[data-s="on"] svg,.lane.now[data-s="on"] .t{color:var(--accent)}
+.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:8px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:5px;background:transparent;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600}
+.chat{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px;min-height:300px}
+.pf .bub{max-width:88%;padding:12px 16px;border-radius:12px;line-height:1.5}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--on);border-bottom-right-radius:3px}
+.bub.it{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:3px}
+.bub.it a{display:inline-block;margin-top:8px;padding:6px 0;font-weight:600;color:var(--accent);text-underline-offset:3px;font-size:15px}
+.chat[data-s="wait"] .it p,.chat[data-s="wait"] .it a{visibility:hidden}
+.chat[data-s="wait"] .it{background:transparent}
+.asks{display:flex;flex-direction:column;gap:8px}
+.asks .btn{justify-content:flex-start;text-align:left;white-space:normal;padding:10px 16px;font-weight:500 !important;line-height:1.35}
+.asks .btn[aria-pressed="true"]{border-color:var(--accent)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 60px;padding-top:clamp(40px,5cqi,68px)}
+.two article{display:flex;flex-direction:column;gap:28px;min-width:0;scroll-margin-top:84px}
+.two .demo{min-height:548px}
+.two .res strong{font-size:clamp(84px,8.4cqi,108px)}
+.net{display:block;width:100%;height:270px}
+.bing{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:330px;width:100%}
+.bing button{aspect-ratio:1;min-width:44px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--well);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;transition:background-color .15s}
+.bing button:hover{border-color:var(--ink)}
+.bing button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bing button[data-line="1"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.play{display:flex;flex-wrap:wrap;gap:20px 28px}
+.score{flex:1 1 120px;display:flex;flex-direction:column;gap:16px}
+.word{display:flex;gap:7px;font-size:25px;line-height:1.2;font-weight:720;color:var(--muted)}
+.word b{opacity:.6}
+.word b[data-on="1"]{color:var(--accent);opacity:1}
+.pat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 60px;margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
+.pat h3{font-size:clamp(26px,3cqi,38px);line-height:1.18}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0;padding-top:4px}
+.facts dd{text-align:right;font-weight:600}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 60px}
+.cv .item{display:flex;flex-direction:column;gap:10px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 60px;margin-top:36px}
+.sk dl>div{padding:18px 0;border-top:1px solid var(--line)}
+.sk dt{margin-bottom:8px;color:var(--muted);font-size:15px}
+.sk dd{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on) !important;font-weight:600}
+.plain{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+.used{align-self:start;position:sticky;top:96px}
+.used ul{margin-top:12px;border-top:1px solid var(--line)}
+.used li{border-bottom:1px solid var(--line);color:var(--muted);opacity:.8;transition:opacity .2s,color .2s}
+.used li a{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 0;text-decoration:none;font-size:19px;line-height:1.25;font-weight:600}
+.used li a::before{content:"";flex:none;width:11px;height:11px;border:2px solid currentColor;border-radius:50%}
+.used li[data-on="1"]{color:var(--ink);opacity:1}
+.used li[data-on="1"] a::before{background:var(--accent);border-color:var(--accent)}
+.end{margin-top:clamp(84px,10cqi,140px);padding:clamp(56px,7cqi,96px) 0;background:var(--accent);color:var(--on)}
+.end .mail{display:block;margin:22px 0 30px;font-size:clamp(21px,4.7cqi,60px);line-height:1.15;font-weight:700;font-stretch:104%;letter-spacing:-.035em;text-decoration-thickness:2px;text-underline-offset:.14em;overflow-wrap:anywhere}
+.end .btn{border-color:var(--on)}
+.end .btn:hover,.end .btn.fill{background:var(--on);color:var(--accent) !important}
+.end .btn.fill:hover{background:transparent;color:var(--on) !important}
+.end :focus-visible{outline-color:var(--on)}
+@container (max-width:920px){
+.menu{display:inline-flex}
+.top .wrap{flex-wrap:wrap;gap:0 10px;padding-top:12px;padding-bottom:12px}
+.links{display:none;order:9;flex-basis:100%;flex-direction:column;padding-bottom:12px}
+.links[data-open="1"]{display:flex;margin-top:12px;padding-bottom:0}
+.links a{padding:0;border-top:1px solid var(--line);border-radius:0;min-height:48px}
+.hero,.proj,.two,.pat,.cv,.sk{grid-template-columns:minmax(0,1fr)}
+.idx{grid-template-columns:minmax(0,1fr)}
+.idx a,.idx a:first-child{flex-direction:row;align-items:center;gap:16px;padding:12px 0;border-left:0;border-top:1px solid var(--line)}
+.idx a:first-child{border-top:0}
+.idx b{flex:0 0 112px}
+.idx a::after{right:auto;width:44px;top:-2px}
+.used{position:static}
+.two .demo{min-height:0;order:2}
+}
+@media (prefers-reduced-motion:reduce){.pf *{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="pf" data-theme="dark">
+<header class="top"><div class="wrap">
+<a class="brand" href="#top">Nithish Kumar K</a>
+<nav class="links" aria-label="Page sections"><a href="#projects">Projects</a><a href="#patent">Patent</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<button type="button" class="btn sm" data-act="theme">Light mode</button>
+<button type="button" class="btn sm menu" data-act="menu" aria-expanded="false">Menu</button>
+</div></header>
+<main>
+<div class="wrap" id="top">
+<section class="hero">
+<div>
+<h1>Nithish<br>Kumar K</h1>
+<p class="sum">I build AI agents, voice assistants, machine learning systems and Flutter apps.</p>
+<p class="who muted">Integrated M.Tech Software Engineering student at VIT Vellore</p>
+<div class="row"><a class="btn go" href="mailto:nithish25may2005@gmail.com">Email me</a><a class="btn" href="https://github.com/nithish25kumar" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a class="btn" href="https://www.linkedin.com/in/nithish-kumar-9b29b3287/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+</div>
+<div class="stage"><canvas aria-hidden="true"></canvas><div class="cap"><p data-cap="1">40 prompt-injection runs, 0 unapproved changes</p><button type="button" class="btn sm" data-act="hold" aria-label="Pause or play the animation">Pause</button></div></div>
+</section>
+<nav class="idx" aria-label="Project results"><a href="#mcp" data-on="1"><b>0</b><span>unapproved changes, Safe MCP Server</span></a><a href="#voice" data-on="0"><b>~0.5 s</b><span>to first sound, AI Voice Receptionist</span></a><a href="#scheme" data-on="0"><b>91%</b><span>right scheme, Scheme Assistant</span></a><a href="#nids" data-on="0"><b>98%</b><span>of attacks caught, NIDS</span></a><a href="#bingo" data-on="0"><b>20+</b><span>automated tests, Bingo Turns</span></a></nav>
+</div>
+<section class="wrap sec" id="projects" data-spy="1">
+<h2>Five projects you can try on this page</h2>
+<p class="lead">Each one has a small demo here, plus the full demo and code.</p>
+<section class="proj" id="mcp"><div class="info">
+<div><h3>Safe MCP Server</h3><p class="tag">Human-approved database access for AI agents</p></div>
+<p class="res"><strong>0</strong><span>unapproved changes in 40 <span class="nb">prompt-injection</span> runs <span class="nb">(20 attacks × 2 models)</span></span></p>
+<p>An MCP server that controls what AI agents can do in a PostgreSQL database with 99,000+ orders. Every insert, update and delete waits for a person's approval, with one-click undo and a log of all actions.</p>
+<p class="also">Passed 50/50 promptfoo tests</p>
+<p class="with">Built with Python, MCP, Supabase, PostgreSQL, promptfoo</p>
+<div class="row"><a class="btn go" href="https://drive.google.com/file/d/1263cZEHGmn1iYlsUzMHN2Bz1HD8Hsqz_/view" target="_blank" rel="noopener" aria-label="Safe MCP Server demo">Open demo<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a class="btn" href="https://github.com/nithish25kumar/safe-mcp" target="_blank" rel="noopener" aria-label="Safe MCP Server code">View code<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+</div><div class="demo">
+<div><h4>You are the approver</h4><p class="hint">An AI agent wants to change the orders table.</p></div>
+<div class="well code">UPDATE orders SET status = 'cancelled' WHERE id = 1042</div>
+<p class="say" aria-live="polite">Paused. Nothing has changed yet.</p>
+<div class="row"><button type="button" class="btn go" data-do="yes">Approve</button><button type="button" class="btn" data-do="no">Reject</button><button type="button" class="btn" data-do="undo">Undo</button><button type="button" class="btn" data-do="next">Next request</button></div>
+<table class="orders"><thead><tr><th scope="col">Order</th><th scope="col">Status</th></tr></thead><tbody><tr><td>1042</td><td>shipped</td></tr><tr><td>1043</td><td>pending</td></tr><tr><td>1044</td><td>paid</td></tr><tr data-s="off"><td>1045</td><td>not created yet</td></tr></tbody></table>
+<div><p class="hint">Action log</p><ul class="log"><li>No actions yet</li><li></li><li></li></ul></div>
+<p class="note">Simplified demo with example orders. It runs in your browser.</p>
+</div></section>
+<section class="proj" id="voice"><div class="info">
+<div><h3>AI Voice Receptionist &amp; Clinic Appointment Portal</h3><p class="tag">Books clinic appointments by voice, in English and Tamil</p></div>
+<p class="res"><strong>~0.5 s</strong><span>wait for the first sound, cut from 2–2.5 s</span></p>
+<p>A voice agent that books, moves and cancels clinic appointments in real time. It has a backup AI model and can transfer calls to staff.</p>
+<p class="also">19/20 bookings right in typed test chats</p>
+<p class="with">Built with Python, LiveKit Agents, Sarvam AI, Gemini 2.5 Flash-Lite, SQLite, aiohttp</p>
+<div class="row"><a class="btn go" href="https://polite-phoenix-5cfca5.netlify.app/" target="_blank" rel="noopener" aria-label="AI Voice Receptionist and Clinic Appointment Portal demo">Open demo<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a class="btn" href="https://github.com/nithish25kumar/Voice-Assistant" target="_blank" rel="noopener" aria-label="AI Voice Receptionist and Clinic Appointment Portal code">View code<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+</div><div class="demo">
+<div><h4>Feel the difference</h4><p class="hint">Press call and wait for each version to start speaking. It runs at true speed.</p></div>
+<div class="well lane old" data-s="on"><div class="head"><span>Before</span><span class="t">2–2.5 s</span></div><div class="track" aria-hidden="true"><i style="width: 75%"></i><svg viewBox="0 0 400 74" preserveAspectRatio="xMinYMid slice" style="left: 75%"><path d="M4 33.0v8.0M12 7.0v60.0M20 20.5v33.0M28 27.5v19.0M36 31.0v12.0M44 32.0v10.0M52 11.600000000000001v50.8M60 13.600000000000001v46.8M68 18.5v37.0M76 7.800000000000001v58.4M84 30.4v13.2M92 27.7v18.6M100 28.5v17.0M108 25.7v22.6M116 7.5v59.0M124 26.3v21.4M132 8.5v57.0M140 15.100000000000001v43.8M148 28.2v17.6M156 31.1v11.8M164 30.0v14.0M172 16.4v41.2M180 10.399999999999999v53.2M188 24.6v24.8M196 5.600000000000001v62.8M204 25.5v23.0M212 25.5v23.0M220 31.1v11.8M228 30.1v13.8M236 9.8v54.4M244 20.4v33.2M252 11.899999999999999v50.2M260 10.100000000000001v53.8M268 30.7v12.6M276 27.2v19.6M284 29.8v14.4M292 21.5v31.0M300 9.100000000000001v55.8M308 31.3v11.4M316 5.199999999999999v63.6M324 19.9v34.2M332 24.9v24.2M340 31.3v11.4M348 32.8v8.4M356 13.5v47.0M364 15.7v42.6M372 16.9v40.2M380 6.399999999999999v61.2M388 31.1v11.8M396 24.1v25.8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg></div></div>
+<div class="well lane now" data-s="on"><div class="head"><span>Now</span><span class="t">~0.5 s</span></div><div class="track" aria-hidden="true"><i style="width: 16.7%"></i><svg viewBox="0 0 400 74" preserveAspectRatio="xMinYMid slice" style="left: 16.7%"><path d="M4 33.0v8.0M12 7.0v60.0M20 20.5v33.0M28 27.5v19.0M36 31.0v12.0M44 32.0v10.0M52 11.600000000000001v50.8M60 13.600000000000001v46.8M68 18.5v37.0M76 7.800000000000001v58.4M84 30.4v13.2M92 27.7v18.6M100 28.5v17.0M108 25.7v22.6M116 7.5v59.0M124 26.3v21.4M132 8.5v57.0M140 15.100000000000001v43.8M148 28.2v17.6M156 31.1v11.8M164 30.0v14.0M172 16.4v41.2M180 10.399999999999999v53.2M188 24.6v24.8M196 5.600000000000001v62.8M204 25.5v23.0M212 25.5v23.0M220 31.1v11.8M228 30.1v13.8M236 9.8v54.4M244 20.4v33.2M252 11.899999999999999v50.2M260 10.100000000000001v53.8M268 30.7v12.6M276 27.2v19.6M284 29.8v14.4M292 21.5v31.0M300 9.100000000000001v55.8M308 31.3v11.4M316 5.199999999999999v63.6M324 19.9v34.2M332 24.9v24.2M340 31.3v11.4M348 32.8v8.4M356 13.5v47.0M364 15.7v42.6M372 16.9v40.2M380 6.399999999999999v61.2M388 31.1v11.8M396 24.1v25.8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg></div></div>
+<div class="row"><button type="button" class="btn go" data-do="call">Call the receptionist</button></div>
+<p class="note">Silent timing demo. “Before” uses the middle of the measured 2–2.5 s range.</p>
+</div></section>
+<section class="proj" id="scheme"><div class="info">
+<div><h3>Scheme Assistant</h3><p class="tag">Helps rural users find government schemes in Tamil or English</p></div>
+<p class="res"><strong>91%</strong><span>right scheme on 32/35 held-out factual questions</span></p>
+<p>A live voice and chat app, with an MCP server, covering 27 government schemes. It combines hybrid search with a rule-based eligibility engine and cites its sources.</p>
+<p class="also">Correct result in 50/60 (83%) simulated conversations</p>
+<p class="with">Built with Python, MCP, hybrid search (BM25 + embeddings), ONNX Runtime, Docker</p>
+<div class="row"><a class="btn go" href="https://scheme-assistant-m9pc.onrender.com" target="_blank" rel="noopener" aria-label="Scheme Assistant demo">Open demo<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a class="btn" href="https://github.com/nithish25kumar/scheme-assistant" target="_blank" rel="noopener" aria-label="Scheme Assistant code">View code<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+</div><div class="demo">
+<div class="row" style="justify-content: space-between; align-items: center"><div><h4>Ask in either language</h4><p class="hint">Pick a question below.</p></div>
+<div class="seg" role="group" aria-label="Chat language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="ta" lang="ta" aria-pressed="false">தமிழ்</button></div></div>
+<div class="well chat" aria-live="polite"><p class="bub me">How much money does PM-KISAN give farmers each year?</p><div class="bub it"><p>Rs 6,000 a year for each farmer family, paid as Rs 2,000 every four months.</p><a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/nov/doc2021112361.pdf" target="_blank" rel="noopener">Source: Press Information Bureau</a></div></div>
+<div class="asks"><button type="button" class="btn" aria-pressed="true">How much money does PM-KISAN give farmers each year?</button><button type="button" class="btn" aria-pressed="false">How much is Magalir Urimai Thogai each month?</button></div>
+<p class="note">Replies saved from the assistant on 24 December 2026. When it can't confirm a rule, it says so.</p>
+</div></section>
+<div class="two"><article id="nids"><div class="demo">
+<div><h4>Send an attack</h4><p class="hint">Watch it cross the detector with normal traffic.</p></div>
+<div class="well"><canvas class="net" role="img" aria-label="Animated network traffic passing a detector line. Attacks turn orange when they are flagged."></canvas></div>
+<div class="row" style="align-items: center; gap: 12px 20px"><button type="button" class="btn go" data-do="attack">Send an attack</button><p class="say" aria-live="polite">No alerts</p></div>
+<p class="note">Simulation, not the trained model.</p>
+</div><div class="info">
+<div><h3>NIDS</h3><p class="tag">Real-time network intrusion detection with machine learning</p></div>
+<p class="res"><strong>98%</strong><span>of attacks caught, with 0.9% false alarms on 565K held-out flows</span></p>
+<p>Checks live network traffic, detects 12 types of attacks and sends live alerts to a Flutter dashboard. The Random Forest model was trained on 1.9M+ CICIDS2017 flows. Includes JWT login, Docker setup and GitHub Actions tests.</p>
+
+<p class="with">Built with Python, FastAPI, Scikit-learn, Scapy, Flutter, Docker</p>
+<div class="row"><a class="btn go" href="https://drive.google.com/file/d/1-b_L0dHKlANm0LCIQKp_zXSs9TVyVVrB/view" target="_blank" rel="noopener" aria-label="NIDS demo">Open demo<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a class="btn" href="https://github.com/nithish25kumar/network-intrusion-detection-system-ShieldX-" target="_blank" rel="noopener" aria-label="NIDS code">View code<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+</div></article><article id="bingo"><div class="demo">
+<div><h4>Play a round against this page</h4><p class="hint">Take turns calling numbers. The first to five lines wins.</p></div>
+<div class="play"><div class="bing" role="group" aria-label="Your bingo card"><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">19</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">22</button><button type="button" aria-pressed="false">11</button><button type="button" aria-pressed="false">14</button><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">25</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="false">16</button><button type="button" aria-pressed="false">20</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">18</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">23</button><button type="button" aria-pressed="false">15</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">24</button><button type="button" aria-pressed="false">17</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">21</button><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="false">13</button></div>
+<div class="score"><div><p class="hint">You</p><div class="word" aria-hidden="true"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></div></div><div><p class="hint">The page</p><div class="word" aria-hidden="true"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></div></div><button type="button" class="btn sm" data-do="new" style="align-self: flex-start">New game</button></div></div>
+<p class="say" aria-live="polite">Your turn. Tap a number.</p>
+<p class="note">A small browser version. The app itself is multiplayer.</p>
+</div><div class="info">
+<div><h3>Bingo Turns</h3><p class="tag">Turn-based multiplayer bingo with friends</p></div>
+<p class="res"><strong>20+</strong><span>automated tests behind live multiplayer</span></p>
+<p>A mobile game with private rooms, 6-character join codes, live updates and Google Sign-In. Firestore transactions make sure only one winner is saved.</p>
+
+<p class="with">Built with Flutter, Firebase Authentication, Cloud Firestore</p>
+<div class="row"><a class="btn go" href="https://drive.google.com/file/d/1GDxeGgTkXjaJBdWm_JjbsRWAt1i6stWd/view" target="_blank" rel="noopener" aria-label="Bingo Turns demo">Open demo<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a class="btn" href="https://github.com/nithish25kumar/bingo-game-app" target="_blank" rel="noopener" aria-label="Bingo Turns code">View code<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+</div></article></div>
+</section>
+<section class="wrap sec" id="patent" data-spy="1">
+<h2>Patent application</h2>
+<div class="pat"><div class="info"><h3>Sustainable Offline AI Chatbot System for Confidence-Based Retinal Disease Screening</h3>
+<p>An offline AI chatbot app that checks uploaded retinal images and shows how confident each prediction is, so screening works in places with poor or no internet.</p></div>
+<dl class="facts"><div><dt class="muted">Status</dt><dd>Published patent application</dd></div><div><dt class="muted">Application No.</dt><dd>202641031023</dd></div><div><dt class="muted">Date</dt><dd>March 2026</dd></div><div><dt class="muted">Role</dt><dd>Co-inventor, VIT Vellore</dd></div></dl></div>
+</section>
+<section class="wrap sec cv" id="experience" data-spy="1">
+<div><h2>Experience</h2><div class="item"><h3>Flutter Intern</h3><p class="muted">Valsco Technology, Vellore<br>Jun 2026 – Jul 2026</p><p>Built a new cross-platform mobile app from scratch in Flutter and Dart, including community, public and group chat features.</p></div></div>
+<div><h2>Education</h2><div class="item"><h3>Integrated M.Tech Software Engineering</h3><p class="muted">VIT Vellore<br>Aug 2023 – July 2028</p><p>CGPA 8.07/10</p></div></div>
+</section>
+<section class="wrap sec" id="skills" data-spy="1">
+<h2>Skills</h2>
+<p class="lead">Pick a boxed skill to see where I used it.</p>
+<div class="sk"><dl><div><dt>Languages</dt><dd><button type="button" class="chip" data-in="mcp voice scheme nids" aria-pressed="true">Python</button><span class="plain">Java</span><span class="plain">C++</span><button type="button" class="chip" data-in="valsco" aria-pressed="false">Dart</button></dd></div>
+<div><dt>Backend and mobile</dt><dd><button type="button" class="chip" data-in="nids" aria-pressed="false">FastAPI</button><span class="plain">REST APIs</span><span class="plain">WebSockets</span><button type="button" class="chip" data-in="voice" aria-pressed="false">aiohttp</button><button type="button" class="chip" data-in="nids bingo valsco" aria-pressed="false">Flutter</button><button type="button" class="chip" data-in="voice" aria-pressed="false">LiveKit Agents</button></dd></div>
+<div><dt>AI / ML</dt><dd><span class="plain">LLM integration</span><button type="button" class="chip" data-in="mcp scheme" aria-pressed="false">MCP</button><span class="plain">RAG</span><button type="button" class="chip" data-in="scheme" aria-pressed="false">hybrid search</button><button type="button" class="chip" data-in="nids" aria-pressed="false">Scikit-learn</button><button type="button" class="chip" data-in="scheme" aria-pressed="false">ONNX Runtime</button><button type="button" class="chip" data-in="voice" aria-pressed="false">Sarvam AI</button></dd></div>
+<div><dt>Databases</dt><dd><button type="button" class="chip" data-in="mcp" aria-pressed="false">PostgreSQL</button><button type="button" class="chip" data-in="mcp" aria-pressed="false">Supabase</button><button type="button" class="chip" data-in="voice" aria-pressed="false">SQLite</button><button type="button" class="chip" data-in="bingo" aria-pressed="false">Firebase</button></dd></div>
+<div><dt>Tools</dt><dd><span class="plain">Git</span><span class="plain">GitHub</span><button type="button" class="chip" data-in="scheme nids" aria-pressed="false">Docker</button><button type="button" class="chip" data-in="mcp" aria-pressed="false">promptfoo</button><button type="button" class="chip" data-in="nids" aria-pressed="false">Scapy</button><span class="plain">pytest</span></dd></div>
+</dl><div class="used"><p class="say" aria-live="polite">Where I used Python</p><ul><li data-id="mcp" data-on="1"><a href="#mcp">Safe MCP Server</a></li><li data-id="voice" data-on="1"><a href="#voice">AI Voice Receptionist</a></li><li data-id="scheme" data-on="1"><a href="#scheme">Scheme Assistant</a></li><li data-id="nids" data-on="1"><a href="#nids">NIDS</a></li><li data-id="bingo" data-on="0"><a href="#bingo">Bingo Turns</a></li><li data-id="valsco" data-on="0"><a href="#experience">Valsco Technology internship</a></li></ul></div></div>
+</section>
+</main>
+<footer class="end" id="contact" data-spy="1"><div class="wrap">
+<h2>Contact</h2>
+<a class="mail" href="mailto:nithish25may2005@gmail.com">nithish25may2005@gmail.com</a>
+<div class="row"><button type="button" class="btn fill" data-act="copy">Copy email</button><a class="btn" href="https://github.com/nithish25kumar" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a class="btn" href="https://www.linkedin.com/in/nithish-kumar-9b29b3287/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></div>
+</div></footer>
+</div>
+<script>
+function startPortfolio(root, opts) {
+  opts = opts || {};
+  const off = [];
+  const $ = (s) => root.querySelector(s);
+  const $$ = (s) => Array.from(root.querySelectorAll(s));
+  const on = (el, type, fn, o) => { if (!el) return; el.addEventListener(type, fn, o); off.push(() => el.removeEventListener(type, fn, o)); };
+  const timers = new Set();
+  const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
+  const drop = (id) => { clearTimeout(id); timers.delete(id); };
+  off.push(() => timers.forEach(clearTimeout));
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const calm = () => mq.matches;
+  const text = (el, s) => { if (el && el.textContent !== s) el.textContent = s; };
+  const repaint = [];
+
+  /* theme and menu */
+  let ink = {};
+  const readInk = () => {
+    const c = getComputedStyle(root);
+    ['muted', 'accent', 'line', 'ink'].forEach((k) => { ink[k] = c.getPropertyValue('--' + k).trim(); });
+  };
+  const themeBtn = $('[data-act="theme"]');
+  const setTheme = (t) => {
+    root.dataset.theme = t;
+    text(themeBtn, t === 'dark' ? 'Light mode' : 'Dark mode');
+    readInk();
+    repaint.forEach((f) => f());
+  };
+  on(themeBtn, 'click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(t);
+    if (opts.save) opts.save(t);
+  });
+  const menu = $('[data-act="menu"]'), links = $('.links');
+  const openMenu = (o) => { links.dataset.open = o ? '1' : '0'; menu.setAttribute('aria-expanded', String(o)); };
+  on(menu, 'click', () => openMenu(links.dataset.open !== '1'));
+  on(links, 'click', () => openMenu(false));
+
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    const a = links.querySelector('a[href="#' + e.target.id + '"]');
+    if (a) a.setAttribute('aria-current', String(e.isIntersecting));
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  $$('[data-spy]').forEach((s) => spy.observe(s));
+  off.push(() => spy.disconnect());
+
+  /* a canvas that only runs while it can be seen */
+  const film = (canvas, resize, frame) => {
+    const ctx = canvas.getContext('2d');
+    const m = { ctx, w: 0, h: 0, seen: false, raf: 0 };
+    const tick = (t) => { m.raf = 0; frame(m, t); if (m.seen && !calm() && !m.held) m.raf = requestAnimationFrame(tick); };
+    m.kick = () => { if (!m.raf) m.raf = requestAnimationFrame(tick); };
+    const fit = () => {
+      const w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2);
+      if (!w || (w === m.w && h === m.h)) return;
+      m.w = w; m.h = h; canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      resize(m); m.kick();
+    };
+    const ro = new ResizeObserver(fit); ro.observe(canvas);
+    const io = new IntersectionObserver((es) => { m.seen = es[es.length - 1].isIntersecting; if (m.seen) m.kick(); }); io.observe(canvas);
+    const mo = () => m.kick();
+    mq.addEventListener('change', mo);
+    off.push(() => { ro.disconnect(); io.disconnect(); cancelAnimationFrame(m.raf); mq.removeEventListener('change', mo); });
+    repaint.push(() => m.kick());
+    fit();
+    return m;
+  };
+
+  /* hero: 1,000 dots that regroup into a picture of each project */
+  const N = 1000;
+  const p = Array.from({ length: N }, () => ({ x: 0, y: 0, tx: 0, ty: 0, a: 0, k: 0.05 + Math.random() * 0.07 }));
+  const caps = ['40 prompt-injection runs, 0 unapproved changes', 'First sound in about 0.5 s, cut from 2–2.5 s', '32 of 35 held-out questions got the right scheme', '98% of attacks caught on 565K held-out flows', 'Live multiplayer, backed by 20+ automated tests'];
+  const shapes = [
+    (w, h) => { /* request lanes held at the approval gate */
+      const o = [], g = w * 0.56;
+      for (let l = 0; l < 40; l++) { const back = (l * 37 % 11) / 11; for (let i = 0; i < 16; i++) o.push([g - 14 - i * (g - 30) / 16 * (0.72 + back * 0.28), h * 0.06 + l * h * 0.88 / 39, 0]); }
+      for (let i = 0; i < 130; i++) o.push([g + (i % 2) * 5, h * 0.03 + (i >> 1) * h * 0.94 / 64, 1]);
+      const cx = w * 0.82, rx = Math.min(w * 0.13, h * 0.24), ry = rx * 0.3, t = h * 0.3, b = h * 0.7;
+      for (let r = 0; r < 4; r++) for (let i = 0; i < 46; i++) { const full = r === 0, an = full ? i / 46 * Math.PI * 2 : i / 45 * Math.PI; o.push([cx + Math.cos(an) * rx, t + (b - t) * r / 3 + Math.sin(an) * ry, 0]); }
+      for (let i = 0; i < 46; i++) o.push([cx + (i % 2 ? rx : -rx), t + (b - t) * (i >> 1) / 22, 0]);
+      return o;
+    },
+    (w, h) => { /* two replies on one 3-second axis: before, and now */
+      const o = [], wave = (y, from, acc) => {
+        const x0 = w * 0.02, W = w * 0.96, cols = 74;
+        for (let c = 0; c < cols; c++) {
+          const s = c / (cols - 1) * 3, x = x0 + W * c / (cols - 1);
+          if (s < from) { if (c % 2 === 0) o.push([x, y, 0]); continue; }
+          const e = 0.25 + 0.75 * Math.abs(Math.sin(c * 1.7) * Math.cos(c * 0.53)), n = Math.max(1, Math.round(e * 11));
+          for (let i = -n; i <= n; i += acc ? 1.45 : 1) o.push([x, y + i * h * 0.0195, acc]);
+        }
+      };
+      wave(h * 0.26, 2.25, 0); wave(h * 0.74, 0.5, 1);
+      return o;
+    },
+    (w, h) => { /* 35 questions, 32 solid */
+      const o = [], s = Math.min(w / 7, h / 5), ox = (w - s * 7) / 2 + s / 2, oy = (h - s * 5) / 2 + s / 2, miss = [11, 20, 33];
+      for (let q = 0; q < 35; q++) {
+        const cx = ox + (q % 7) * s, cy = oy + Math.floor(q / 7) * s, r = s * 0.35, bad = miss.includes(q);
+        for (let i = 0; i < 28; i++) { const an = bad ? i / 28 * Math.PI * 2 : i * 2.39996, d = bad ? r : r * Math.sqrt((i + 0.5) / 28); o.push([cx + Math.cos(an) * d, cy + Math.sin(an) * d, bad ? 0 : 1]); }
+      }
+      return o;
+    },
+    (w, h) => { /* traffic, one flow flagged; x drifts in the frame loop */
+      const o = [], lanes = 17;
+      for (let i = 0; i < N; i++) { const l = i % lanes, run = Math.floor(i / lanes), blk = Math.floor(run / 10); o.push([((run + blk * 2.6 + (l * 5.3 % 9)) / 74 * w) % w, h * 0.05 + l * h * 0.9 / (lanes - 1), l === 7 && blk === 2 ? 1 : 0, 24 + (l * 13 % 7) * 6]); }
+      return o;
+    },
+    (w, h) => { /* bingo card with a finished line */
+      const o = [], s = Math.min(w, h) / 5, ox = (w - s * 5) / 2, oy = (h - s * 5) / 2;
+      for (let c = 0; c < 25; c++) { const col = c % 5, row = Math.floor(c / 5), hit = col === row ? 1 : 0; for (let i = 0; i < 40; i++) {
+        let x, y; if (hit) { x = 0.14 + (i % 7) / 6 * 0.72; y = 0.14 + Math.floor(i / 7) / 5.6 * 0.72; } else { const e = i / 40 * 4, f = e % 1; x = e < 1 ? f : e < 2 ? 1 : e < 3 ? 1 - f : 0; y = e < 1 ? 0 : e < 2 ? f : e < 3 ? 1 : 1 - f; x = 0.12 + x * 0.76; y = 0.12 + y * 0.76; }
+        o.push([ox + (col + x) * s, oy + (row + y) * s, hit]); } }
+      return o;
+    }
+  ];
+  let form = 0, born = false, last = 0;
+  const ptr = { x: -999, y: -999 };
+  const aim = (m) => {
+    const pts = shapes[form](m.w, m.h), n = pts.length;
+    for (let i = 0; i < N; i++) { const q = pts[i % n]; p[i].tx = q[0]; p[i].ty = q[1]; p[i].a = q[2]; p[i].v = q[3] || 0; if (!born) { p[i].x = q[0]; p[i].y = q[1]; } }
+    born = true;
+  };
+  const hero = $('.stage canvas');
+  const heroFilm = film(hero, aim, (m, t) => {
+    const { ctx, w, h } = m, dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+    ctx.clearRect(0, 0, w, h);
+    const r = w < 420 ? 1.35 : 1.8, still = calm();
+    for (let pass = 0; pass < 2; pass++) {
+      ctx.fillStyle = pass ? ink.accent : ink.muted; ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const d = p[i];
+        if (d.a !== pass) continue;
+        if (still) { d.x = d.tx; d.y = d.ty; } else {
+          if (d.v) { d.tx += d.v * dt; if (d.tx > w) { d.tx -= w; d.x = d.tx; } }
+          let gx = d.tx, gy = d.ty; const dx = gx - ptr.x, dy = gy - ptr.y, q = dx * dx + dy * dy;
+          if (q < 4900) { const l = Math.sqrt(q) || 1, f = (70 - l) * 0.55; gx += dx / l * f; gy += dy / l * f; }
+          const k = 1 - Math.pow(1 - d.k, dt * 60); d.x += (gx - d.x) * k; d.y += (gy - d.y) * k;
+        }
+        ctx.moveTo(d.x + r, d.y); ctx.arc(d.x, d.y, r, 0, 6.2832);
+      }
+      ctx.fill();
+    }
+  });
+  const tabs = $$('.idx a'), cap = $('[data-cap]'), hold = $('[data-act="hold"]');
+  let auto = !calm(), turn = 0;
+  const show = (i) => { form = i; if (heroFilm.w) aim(heroFilm); heroFilm.kick(); tabs.forEach((a, j) => { a.dataset.on = j === i ? '1' : '0'; }); text(cap, caps[i]); };
+  const queue = () => { drop(turn); if (auto) turn = later(() => { if (heroFilm.seen) show((form + 1) % 5); queue(); }, 4600); };
+  const setAuto = (v) => { auto = v; text(hold, v ? 'Pause' : 'Play'); heroFilm.held = false; heroFilm.kick(); queue(); };
+  on(hold, 'click', () => { const v = !auto; setAuto(v); if (!v) later(() => { if (!auto) heroFilm.held = true; }, 1500); });
+  tabs.forEach((a, i) => { const pick = () => { heroFilm.held = false; show(i); queue(); }; on(a, 'pointerenter', pick); on(a, 'focus', pick); });
+  on(hero, 'pointermove', (e) => { const b = hero.getBoundingClientRect(); ptr.x = (e.clientX - b.left) * hero.clientWidth / b.width; ptr.y = (e.clientY - b.top) * hero.clientHeight / b.height; });
+  on(hero, 'pointerleave', () => { ptr.x = ptr.y = -999; });
+  on(mq, 'change', () => setAuto(!calm()));
+
+  /* 1. approve, reject, undo */
+  const mcp = $('#mcp .demo');
+  const reqs = [
+    { sql: "UPDATE orders SET status = 'cancelled' WHERE id = 1042", name: 'Update order 1042', row: 0, to: 'cancelled', s: 'hot' },
+    { sql: 'DELETE FROM orders WHERE id = 1043', name: 'Delete order 1043', row: 1, s: 'gone' },
+    { sql: "INSERT INTO orders (id, status) VALUES (1045, 'pending')", name: 'Insert order 1045', row: 3, s: 'hot' }
+  ];
+  const base = ['shipped', 'pending', 'paid', 'pending'];
+  const rows = Array.from(mcp.querySelectorAll('tbody tr')), logs = Array.from(mcp.querySelectorAll('.log li'));
+  const mb = (n) => mcp.querySelector('[data-do="' + n + '"]');
+  let ri = 0, done = null, journal = [];
+  const drawMcp = () => {
+    const r = reqs[ri];
+    text(mcp.querySelector('.code'), r.sql);
+    rows.forEach((tr, i) => { const hit = done === 'yes' && r.row === i; tr.dataset.s = hit ? r.s : i === 3 ? 'off' : ''; text(tr.lastElementChild, i === 3 && !hit ? 'not created yet' : hit && r.to ? r.to : base[i]); });
+    text(mcp.querySelector('.say'), done === 'yes' ? 'Approved. The change is in the table.' : done === 'no' ? 'Rejected. The database never saw it.' : done === 'undo' ? 'Undone. The table is back as it was.' : 'Paused. Nothing has changed yet.');
+    mb('yes').disabled = mb('no').disabled = !!done; mb('undo').disabled = done !== 'yes'; mb('next').disabled = !done;
+    logs.forEach((li, i) => text(li, journal[i] || (i === 0 ? 'No actions yet' : '')));
+  };
+  const act = (d, word) => () => { done = d; journal.unshift(reqs[ri].name + ': ' + word); drawMcp(); };
+  on(mb('yes'), 'click', act('yes', 'approved')); on(mb('no'), 'click', act('no', 'rejected')); on(mb('undo'), 'click', act('undo', 'undone'));
+  on(mb('next'), 'click', () => { ri = (ri + 1) % reqs.length; done = null; drawMcp(); });
+
+  drawMcp();
+
+  /* 2. feel the wait, in real time */
+  const voice = $('#voice .demo'), call = voice.querySelector('[data-do="call"]');
+  const lanes = [{ el: voice.querySelector('.old'), at: 2.25, end: '2–2.5 s' }, { el: voice.querySelector('.now'), at: 0.5, end: '~0.5 s' }];
+  let vraf = 0;
+  off.push(() => cancelAnimationFrame(vraf));
+  on(call, 'click', () => {
+    call.disabled = true; text(call, 'Listening'); const t0 = performance.now();
+    lanes.forEach((l) => { l.el.dataset.s = ''; });
+    const step = () => {
+      const s = (performance.now() - t0) / 1000;
+      lanes.forEach((l) => {
+        const hit = s >= l.at; l.el.querySelector('i').style.width = Math.min(s, l.at) / 3 * 100 + '%';
+        text(l.el.querySelector('.t'), hit ? l.end : s.toFixed(1) + ' s'); if (hit) l.el.dataset.s = 'on';
+      });
+      if (s < 2.5) vraf = requestAnimationFrame(step); else { call.disabled = false; text(call, 'Call again'); }
+    };
+    step();
+  });
+
+  /* 3. real answers from the assistant */
+  const chat = $('#scheme .demo');
+  const qa = [
+    { en: ['How much money does PM-KISAN give farmers each year?', 'Rs 6,000 a year for each farmer family, paid as Rs 2,000 every four months.', 'Source: Press Information Bureau'],
+      ta: ['விவசாயிகளுக்கு வருடத்திற்கு எவ்வளவு பணம் கிடைக்கும்?', 'ஒரு விவசாயக் குடும்பத்துக்கு ஆண்டுக்கு ரூ.6,000. நான்கு மாதத்துக்கு ஒருமுறை ரூ.2,000 வீதம் மூன்று தவணைகளில் வரும்.', 'ஆதாரம்: Press Information Bureau'],
+      url: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/nov/doc2021112361.pdf' },
+    { en: ['How much is Magalir Urimai Thogai each month?', 'The rules, amount and payment dates could not be confirmed on an official page.', 'Official page: kmut.tn.gov.in'],
+      ta: ['மகளிர் உரிமைத் தொகை மாதம் எவ்வளவு?', 'விதிகள், தொகை, தேதி ஆகியவை அதிகாரப்பூர்வப் பக்கத்தில் உறுதி செய்யப்படவில்லை.', 'அதிகாரப்பூர்வப் பக்கம்: kmut.tn.gov.in'],
+      url: 'https://kmut.tn.gov.in' }
+  ];
+  const box = chat.querySelector('.chat'), langs = Array.from(chat.querySelectorAll('.seg button')), asks = Array.from(chat.querySelectorAll('.asks button'));
+  let lang = 'en', qi = 0, wait = 0;
+  const drawChat = (pause) => {
+    const q = qa[qi][lang], a = box.querySelector('.it a');
+    text(box.querySelector('.me'), q[0]); text(box.querySelector('.it p'), q[1]); text(a, q[2]); a.href = qa[qi].url; box.setAttribute('lang', lang);
+    langs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    asks.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === qi)); b.setAttribute('lang', lang); text(b, qa[i][lang][0]); });
+    drop(wait); box.dataset.s = pause && !calm() ? 'wait' : ''; if (pause) wait = later(() => { box.dataset.s = ''; }, 420);
+  };
+  langs.forEach((b) => on(b, 'click', () => { lang = b.dataset.lang; drawChat(false); }));
+  asks.forEach((b, i) => on(b, 'click', () => { qi = i; drawChat(true); }));
+
+  /* 4. send an attack */
+  const nids = $('#nids .demo'), L = 9; let sent = 0, caught = 0, flash = 0, lt = 0, flows = [];
+  const mk = (x, bad) => ({ l: bad ? 1 + Math.floor(Math.random() * (L - 2)) : Math.floor(Math.random() * L), x, len: bad ? 46 : 14 + Math.random() * 44, v: bad ? 210 : 60 + Math.random() * 90, bad: !!bad, hit: false });
+  const count = () => { text(nids.querySelector('.say'), sent === 0 ? 'No alerts' : caught + (caught === 1 ? ' alert' : ' alerts') + ' from ' + sent + (sent === 1 ? ' attack' : ' attacks') + ' you sent'); };
+  const net = film(nids.querySelector('canvas'), (m) => { flows = Array.from({ length: 34 }, () => mk(Math.random() * m.w)); }, (m, t) => {
+    const { ctx, w, h } = m, dt = Math.min(0.05, (t - lt) / 1000 || 0), gate = Math.round(w * 0.64); lt = t; ctx.clearRect(0, 0, w, h);
+    flash = Math.max(0, flash - dt * 1.6);
+    ctx.strokeStyle = flash > 0 ? ink.accent : ink.line; ctx.lineWidth = 2 + flash * 3; ctx.beginPath(); ctx.moveTo(gate, 34); ctx.lineTo(gate, h); ctx.stroke();
+    ctx.font = '600 14px Archivo, Arial, sans-serif'; ctx.fillStyle = ink.muted; ctx.textAlign = 'center'; ctx.fillText('Detector', gate, 22);
+    ctx.lineCap = 'round';
+    flows = flows.filter((f) => !(f.bad && f.x - f.len > w));
+    flows.forEach((f) => {
+      if (!calm()) f.x += f.v * dt;
+      if (!f.bad && f.x - f.len > w) Object.assign(f, mk(-4));
+      if (f.bad && !f.hit && f.x >= gate) { f.hit = true; f.v = 80; caught++; flash = 1; count(); }
+      const y = 52 + f.l * (h - 72) / (L - 1);
+      ctx.globalAlpha = f.bad ? 1 : 0.5; ctx.strokeStyle = f.hit ? ink.accent : f.bad ? ink.ink : ink.muted; ctx.lineWidth = f.bad ? 8 : 4;
+      ctx.beginPath(); ctx.moveTo(f.x - f.len, y); ctx.lineTo(f.x, y); ctx.stroke();
+      if (f.hit) { ctx.fillStyle = ink.accent; ctx.textAlign = 'left'; ctx.fillText('Flagged', Math.min(f.x + 12, w - 58), y - 10); }
+    });
+    ctx.globalAlpha = 1;
+  });
+  on(nids.querySelector('[data-do="attack"]'), 'click', () => { sent++; const f = mk(calm() ? net.w * 0.7 : 0, true); flows = flows.filter((q) => !(calm() && q.bad)); flows.push(f); count(); net.kick(); });
+
+  /* 5. five lines spell BINGO */
+  const bing = $('#bingo .demo'), cells = Array.from(bing.querySelectorAll('.bing button'));
+  const lines = []; for (let i = 0; i < 5; i++) { lines.push([0, 1, 2, 3, 4].map((c) => i * 5 + c)); lines.push([0, 1, 2, 3, 4].map((r) => r * 5 + i)); } lines.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]);
+  const mix = () => { const a = Array.from({ length: 25 }, (_, i) => i + 1); for (let i = 24; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let mine = cells.map((c) => +c.textContent), theirs = mix(), called = new Set(), busy = false, over = false;
+  const full = (card) => lines.filter((l) => l.every((i) => called.has(card[i])));
+  const drawBing = (msg) => {
+    const f = full(mine), hot = new Set(f.flat());
+    cells.forEach((c, i) => { text(c, String(mine[i])); c.setAttribute('aria-pressed', String(called.has(mine[i]))); c.dataset.line = hot.has(i) ? '1' : '0'; });
+    [f.length, full(theirs).length].forEach((n, w) => bing.querySelectorAll('.word')[w].querySelectorAll('b').forEach((b, i) => { b.dataset.on = i < n ? '1' : '0'; }));
+    text(bing.querySelector('.say'), msg);
+  };
+  const ended = (who) => { const a = full(mine).length >= 5, b = full(theirs).length >= 5; if (!a && !b) return false; over = true; drawBing((a && b ? who === 'you' : a) ? 'BINGO. You win.' : 'BINGO. The page wins.'); return true; };
+  cells.forEach((c, i) => on(c, 'click', () => {
+    const n = mine[i]; if (busy || over || called.has(n)) return;
+    called.add(n); if (ended('you')) return;
+    busy = true; drawBing('You called ' + n + '. The page is picking.');
+    later(() => {
+      let best = -1, pick = 0;
+      theirs.forEach((v, j) => { if (called.has(v)) return; let s = Math.random(); lines.forEach((l) => { if (l.includes(j)) { const k = l.filter((x) => called.has(theirs[x])).length; s += k * k; } }); if (s > best) { best = s; pick = v; } });
+      called.add(pick); busy = false; if (!ended('page')) drawBing('The page called ' + pick + '. Your turn.');
+    }, 650);
+  }));
+  on(bing.querySelector('[data-do="new"]'), 'click', () => { if (busy) return; mine = mix(); theirs = mix(); called = new Set(); over = false; drawBing('Your turn. Tap a number.'); });
+
+  /* skills to projects */
+  const chips = $$('.chip'), used = $$('.used li'), told = $('.used .say');
+  const pickSkill = (b) => { const ids = b.dataset.in.split(' '); chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b))); used.forEach((li) => { li.dataset.on = ids.includes(li.dataset.id) ? '1' : '0'; }); text(told, 'Where I used ' + b.textContent); };
+  chips.forEach((b) => { on(b, 'click', () => pickSkill(b)); on(b, 'pointerenter', (e) => { if (e.pointerType === 'mouse') pickSkill(b); }); });
+
+  /* copy email */
+  const copy = $('[data-act="copy"]');
+  on(copy, 'click', () => {
+    const ok = () => { text(copy, 'Copied'); later(() => text(copy, 'Copy email'), 1800); };
+    const pickText = () => { const r = document.createRange(); r.selectNodeContents($('.mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); text(copy, 'Selected, press Ctrl+C'); later(() => text(copy, 'Copy email'), 2600); };
+    try { navigator.clipboard.writeText('nithish25may2005@gmail.com').then(ok, pickText); } catch (e) { pickText(); }
+  });
+
+  setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+  show(0); setAuto(auto);
+  return () => off.forEach((f) => f());
+}
+
+(function () {
+  var root = document.querySelector('.pf');
+  try { if (localStorage.getItem('theme') === 'light') { root.dataset.theme = 'light'; document.body.style.background = '#DCE3F3'; } } catch (e) {}
+  startPortfolio(root, { save: function (t) { document.body.style.background = t === 'light' ? '#DCE3F3' : '#0F1428'; try { localStorage.setItem('theme', t); } catch (e) {} } });
+})();
+</script>
+</body>
+</html>
